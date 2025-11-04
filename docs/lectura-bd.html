@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 2 Lectura BD | Series de tiempo - Weather Long-term Time Series Forecasting (2020)</title>
+  <meta name="description" content="Chapter 2 Lectura BD | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 2 Lectura BD | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 2 Lectura BD | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  
+  
+  
+
+<meta name="author" content="Laura Rojas Prado - Sebastian Ortiz Florez" />
+
+
+<meta name="date" content="2025-11-03" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="analisis-de-series.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Base de datos</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#variables-a-trabajar"><i class="fa fa-check"></i><b>1.1</b> Variables a trabajar</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#justificaci%C3%B3n-de-la-selecci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>1.2</b> Justificación de la selección de la base de datos</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="lectura-bd.html"><a href="lectura-bd.html"><i class="fa fa-check"></i><b>2</b> Lectura BD</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#librerias"><i class="fa fa-check"></i><b>2.1</b> Librerias</a></li>
+<li class="chapter" data-level="2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#exploraci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>2.2</b> Exploración de la base de datos</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#estructura-del-dataset"><i class="fa fa-check"></i><b>2.2.1</b> Estructura del dataset</a></li>
+<li class="chapter" data-level="2.2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#an%C3%A1lisis-de-valores-faltantes"><i class="fa fa-check"></i><b>2.2.2</b> Análisis de valores faltantes</a></li>
+<li class="chapter" data-level="2.2.3" data-path="lectura-bd.html"><a href="lectura-bd.html#estad%C3%ADsticos-descriptivos-por-variable"><i class="fa fa-check"></i><b>2.2.3</b> Estadísticos descriptivos por variable</a></li>
+<li class="chapter" data-level="2.2.4" data-path="lectura-bd.html"><a href="lectura-bd.html#datos-de-la-serie"><i class="fa fa-check"></i><b>2.2.4</b> Datos de la serie</a></li>
+<li class="chapter" data-level="2.2.5" data-path="lectura-bd.html"><a href="lectura-bd.html#distribuci%C3%B3n-y-correlaciones"><i class="fa fa-check"></i><b>2.2.5</b> Distribución y correlaciones</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-de-series.html"><a href="analisis-de-series.html"><i class="fa fa-check"></i><b>3</b> Analisis de series</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#serie-original-diaria"><i class="fa fa-check"></i><b>3.1</b> Serie original (diaria)</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#promedio-m%C3%B3vil-media-m%C3%B3vil-7-d%C3%ADas"><i class="fa fa-check"></i><b>3.2</b> Promedio móvil (Media Móvil 7 días)</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-de-series.html"><a href="analisis-de-series.html#rezagos-lag-30-d%C3%ADas"><i class="fa fa-check"></i><b>3.3</b> Rezagos (Lag 30 días)</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-de-series.html"><a href="analisis-de-series.html#descomposici%C3%B3n-estacional"><i class="fa fa-check"></i><b>3.4</b> Descomposición estacional</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#evaluaci%C3%B3n-de-estacionariedad"><i class="fa fa-check"></i><b>3.4.1</b> Evaluación de estacionariedad</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="analisis-de-series.html"><a href="analisis-de-series.html#variabilidad"><i class="fa fa-check"></i><b>3.5</b> Variabilidad</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-de-series.html"><a href="analisis-de-series.html#transformaciones"><i class="fa fa-check"></i><b>3.6</b> Transformaciones</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-box-cox"><i class="fa fa-check"></i><b>3.6.1</b> Comprobación de transformación Box-Cox</a></li>
+<li class="chapter" data-level="3.6.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-logaritmica"><i class="fa fa-check"></i><b>3.6.2</b> Comprobación de transformación logaritmica</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="analisis-de-series.html"><a href="analisis-de-series.html#diferenciaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> Diferenciación</a></li>
+<li class="chapter" data-level="3.8" data-path="analisis-de-series.html"><a href="analisis-de-series.html#conclusi%C3%B3n"><i class="fa fa-check"></i><b>3.8</b> Conclusión</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html"><i class="fa fa-check"></i><b>4</b> Modelos de pronóstico</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial"><i class="fa fa-check"></i><b>4.1</b> Suavizamiento exponencial</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-simple"><i class="fa fa-check"></i><b>4.1.1</b> Suavizamiento exponencial simple</a></li>
+<li class="chapter" data-level="4.1.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-doble-holt"><i class="fa fa-check"></i><b>4.1.2</b> Suavizamiento exponencial doble (Holt)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#holt-winters"><i class="fa fa-check"></i><b>4.2</b> Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#ajuste-del-modelo"><i class="fa fa-check"></i><b>4.2.1</b> Ajuste del modelo</a></li>
+<li class="chapter" data-level="4.2.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#interpretaci%C3%B3n-de-resultados"><i class="fa fa-check"></i><b>4.2.2</b> Interpretación de resultados</a></li>
+<li class="chapter" data-level="4.2.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-2"><i class="fa fa-check"></i><b>4.2.3</b> Evaluación del modelo</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#comparaci%C3%B3n-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple"><i class="fa fa-check"></i><b>4.3</b> Comparación de los modelos de pronostico SES (Simple), Holt (Doble), Holt-Winters (Triple)</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="lectura-bd" class="section level1 hasAnchor" number="2">
+<h1><span class="header-section-number">Chapter 2</span> Lectura BD<a href="lectura-bd.html#lectura-bd" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="lectura-bd.html#cb1-1" tabindex="-1"></a><span class="co"># Cargar datos</span></span>
+<span id="cb1-2"><a href="lectura-bd.html#cb1-2" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;cleaned_weather.csv&quot;</span>)</span></code></pre></div>
+<div id="librerias" class="section level2 hasAnchor" number="2.1">
+<h2><span class="header-section-number">2.1</span> Librerias<a href="lectura-bd.html#librerias" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="lectura-bd.html#cb2-1" tabindex="-1"></a><span class="co">#install.packages(&quot;forecast&quot;)</span></span>
+<span id="cb2-2"><a href="lectura-bd.html#cb2-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
+<pre><code>## Warning: package &#39;dplyr&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## 
+## Attaching package: &#39;dplyr&#39;</code></pre>
+<pre><code>## The following objects are masked from &#39;package:stats&#39;:
+## 
+##     filter, lag</code></pre>
+<pre><code>## The following objects are masked from &#39;package:base&#39;:
+## 
+##     intersect, setdiff, setequal, union</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="lectura-bd.html#cb7-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div>
+<pre><code>## Warning: package &#39;ggplot2&#39; was built under R version 4.4.3</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="lectura-bd.html#cb9-1" tabindex="-1"></a><span class="fu">library</span>(zoo)</span></code></pre></div>
+<pre><code>## Warning: package &#39;zoo&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## 
+## Attaching package: &#39;zoo&#39;</code></pre>
+<pre><code>## The following objects are masked from &#39;package:base&#39;:
+## 
+##     as.Date, as.Date.numeric</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="lectura-bd.html#cb13-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span></code></pre></div>
+<pre><code>## Warning: package &#39;tseries&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## Registered S3 method overwritten by &#39;quantmod&#39;:
+##   method            from
+##   as.zoo.data.frame zoo</code></pre>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="lectura-bd.html#cb16-1" tabindex="-1"></a><span class="fu">library</span>(forecast)</span></code></pre></div>
+<pre><code>## Warning: package &#39;forecast&#39; was built under R version 4.4.3</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="lectura-bd.html#cb18-1" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span></code></pre></div>
+<pre><code>## Warning: package &#39;tidyr&#39; was built under R version 4.4.3</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="lectura-bd.html#cb20-1" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span></code></pre></div>
+<pre><code>## Warning: package &#39;corrplot&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## corrplot 0.95 loaded</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="lectura-bd.html#cb23-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+<pre><code>## Warning: package &#39;tidyverse&#39; was built under R version 4.4.2</code></pre>
+<pre><code>## Warning: package &#39;tibble&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## Warning: package &#39;readr&#39; was built under R version 4.4.2</code></pre>
+<pre><code>## Warning: package &#39;purrr&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## Warning: package &#39;stringr&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## Warning: package &#39;forcats&#39; was built under R version 4.4.3</code></pre>
+<pre><code>## Warning: package &#39;lubridate&#39; was built under R version 4.4.2</code></pre>
+<pre><code>## ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+## ✔ forcats   1.0.1     ✔ readr     2.1.5
+## ✔ lubridate 1.9.4     ✔ stringr   1.5.2
+## ✔ purrr     1.1.0     ✔ tibble    3.3.0</code></pre>
+<pre><code>## ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+## ✖ dplyr::filter() masks stats::filter()
+## ✖ dplyr::lag()    masks stats::lag()
+## ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div id="exploración-de-la-base-de-datos" class="section level2 hasAnchor" number="2.2">
+<h2><span class="header-section-number">2.2</span> Exploración de la base de datos<a href="lectura-bd.html#exploraci%C3%B3n-de-la-base-de-datos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="estructura-del-dataset" class="section level3 hasAnchor" number="2.2.1">
+<h3><span class="header-section-number">2.2.1</span> Estructura del dataset<a href="lectura-bd.html#estructura-del-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="lectura-bd.html#cb33-1" tabindex="-1"></a><span class="co"># Vista general</span></span>
+<span id="cb33-2"><a href="lectura-bd.html#cb33-2" tabindex="-1"></a><span class="fu">head</span>(df)</span></code></pre></div>
+<pre><code>##                  date       p    T   Tpot  Tdew   rh VPmax VPact VPdef   sh
+## 1 2020-01-01 00:10:00 1008.89 0.71 273.18 -1.33 86.1  6.43  5.54  0.89 3.42
+## 2 2020-01-01 00:20:00 1008.76 0.75 273.22 -1.44 85.2  6.45  5.49  0.95 3.39
+## 3 2020-01-01 00:30:00 1008.66 0.73 273.21 -1.48 85.1  6.44  5.48  0.96 3.39
+## 4 2020-01-01 00:40:00 1008.64 0.37 272.86 -1.64 86.3  6.27  5.41  0.86 3.35
+## 5 2020-01-01 00:50:00 1008.61 0.33 272.82 -1.50 87.4  6.26  5.47  0.79 3.38
+## 6 2020-01-01 01:00:00 1008.44 0.34 272.84 -1.54 87.1  6.26  5.45  0.81 3.37
+##   H2OC     rho   wv max..wv    wd rain raining SWDR PAR max..PAR  Tlog
+## 1 5.49 1280.62 1.02    1.60 224.3    0       0    0   0        0 11.45
+## 2 5.45 1280.33 0.43    0.84 206.8    0       0    0   0        0 11.51
+## 3 5.43 1280.29 0.61    1.48 197.1    0       0    0   0        0 11.60
+## 4 5.37 1281.97 1.11    1.48 206.4    0       0    0   0        0 11.70
+## 5 5.42 1282.08 0.49    1.40 209.6    0       0    0   0        0 11.81
+## 6 5.41 1281.84 0.63    1.32 188.0    0       0    0   0        0 11.91</code></pre>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="lectura-bd.html#cb35-1" tabindex="-1"></a><span class="co"># Dimensiones</span></span>
+<span id="cb35-2"><a href="lectura-bd.html#cb35-2" tabindex="-1"></a><span class="fu">dim</span>(df)</span></code></pre></div>
+<pre><code>## [1] 52696    21</code></pre>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="lectura-bd.html#cb37-1" tabindex="-1"></a><span class="co"># Estructura de los datos</span></span>
+<span id="cb37-2"><a href="lectura-bd.html#cb37-2" tabindex="-1"></a><span class="fu">str</span>(df)</span></code></pre></div>
+<pre><code>## &#39;data.frame&#39;:    52696 obs. of  21 variables:
+##  $ date    : chr  &quot;2020-01-01 00:10:00&quot; &quot;2020-01-01 00:20:00&quot; &quot;2020-01-01 00:30:00&quot; &quot;2020-01-01 00:40:00&quot; ...
+##  $ p       : num  1009 1009 1009 1009 1009 ...
+##  $ T       : num  0.71 0.75 0.73 0.37 0.33 0.34 0.19 0.03 0.11 0.22 ...
+##  $ Tpot    : num  273 273 273 273 273 ...
+##  $ Tdew    : num  -1.33 -1.44 -1.48 -1.64 -1.5 -1.54 -1.65 -1.7 -1.61 -1.62 ...
+##  $ rh      : num  86.1 85.2 85.1 86.3 87.4 87.1 87.4 88.1 88.1 87.4 ...
+##  $ VPmax   : num  6.43 6.45 6.44 6.27 6.26 6.26 6.19 6.12 6.16 6.2 ...
+##  $ VPact   : num  5.54 5.49 5.48 5.41 5.47 5.45 5.41 5.39 5.43 5.42 ...
+##  $ VPdef   : num  0.89 0.95 0.96 0.86 0.79 0.81 0.78 0.73 0.73 0.78 ...
+##  $ sh      : num  3.42 3.39 3.39 3.35 3.38 3.37 3.34 3.33 3.35 3.35 ...
+##  $ H2OC    : num  5.49 5.45 5.43 5.37 5.42 5.41 5.37 5.35 5.38 5.38 ...
+##  $ rho     : num  1281 1280 1280 1282 1282 ...
+##  $ wv      : num  1.02 0.43 0.61 1.11 0.49 0.63 0.88 1.05 0.9 0.62 ...
+##  $ max..wv : num  1.6 0.84 1.48 1.48 1.4 1.32 1.28 1.64 1.72 1.04 ...
+##  $ wd      : num  224 207 197 206 210 ...
+##  $ rain    : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ raining : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ SWDR    : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ PAR     : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ max..PAR: num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ Tlog    : num  11.4 11.5 11.6 11.7 11.8 ...</code></pre>
+<p>Se realiza la conversión de la columna date a formato fecha</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="lectura-bd.html#cb39-1" tabindex="-1"></a>df<span class="sc">$</span>date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(df<span class="sc">$</span>date)</span></code></pre></div>
+</div>
+<div id="análisis-de-valores-faltantes" class="section level3 hasAnchor" number="2.2.2">
+<h3><span class="header-section-number">2.2.2</span> Análisis de valores faltantes<a href="lectura-bd.html#an%C3%A1lisis-de-valores-faltantes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="lectura-bd.html#cb40-1" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(df))</span></code></pre></div>
+<pre><code>##     date        p        T     Tpot     Tdew       rh    VPmax    VPact 
+##        0        0        0        0        0        0        0        0 
+##    VPdef       sh     H2OC      rho       wv  max..wv       wd     rain 
+##        0        0        0        0        0        0        0        0 
+##  raining     SWDR      PAR max..PAR     Tlog 
+##        0        0        0        0        0</code></pre>
+</div>
+<div id="estadísticos-descriptivos-por-variable" class="section level3 hasAnchor" number="2.2.3">
+<h3><span class="header-section-number">2.2.3</span> Estadísticos descriptivos por variable<a href="lectura-bd.html#estad%C3%ADsticos-descriptivos-por-variable" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="lectura-bd.html#cb42-1" tabindex="-1"></a><span class="fu">summary</span>(df)</span></code></pre></div>
+<pre><code>##       date                  p                T              Tpot      
+##  Min.   :2020-01-01   Min.   : 955.6   Min.   :-6.44   Min.   :266.2  
+##  1st Qu.:2020-04-01   1st Qu.: 984.8   1st Qu.: 4.59   1st Qu.:278.6  
+##  Median :2020-07-02   Median : 990.9   Median :10.23   Median :284.3  
+##  Mean   :2020-07-01   Mean   : 990.0   Mean   :10.82   Mean   :284.8  
+##  3rd Qu.:2020-10-01   3rd Qu.: 995.9   3rd Qu.:16.18   3rd Qu.:290.3  
+##  Max.   :2021-01-01   Max.   :1020.1   Max.   :34.80   Max.   :309.1  
+##       Tdew                rh             VPmax           VPact       
+##  Min.   :-13.8100   Min.   : 21.16   Min.   : 3.77   Min.   : 2.090  
+##  1st Qu.:  0.7775   1st Qu.: 58.82   1st Qu.: 8.48   1st Qu.: 6.460  
+##  Median :  5.2600   Median : 75.40   Median :12.48   Median : 8.890  
+##  Mean   :  5.4091   Mean   : 72.49   Mean   :14.49   Mean   : 9.677  
+##  3rd Qu.:  9.7000   3rd Qu.: 87.90   3rd Qu.:18.42   3rd Qu.:12.050  
+##  Max.   : 20.5000   Max.   :100.00   Max.   :55.67   Max.   :24.160  
+##      VPdef             sh              H2OC             rho      
+##  Min.   : 0.00   Min.   : 1.300   Min.   : 2.090   Min.   :1107  
+##  1st Qu.: 1.17   1st Qu.: 4.070   1st Qu.: 6.530   1st Qu.:1184  
+##  Median : 2.74   Median : 5.610   Median : 8.990   Median :1211  
+##  Mean   : 4.81   Mean   : 6.111   Mean   : 9.782   Mean   :1211  
+##  3rd Qu.: 6.44   3rd Qu.: 7.620   3rd Qu.:12.200   3rd Qu.:1237  
+##  Max.   :42.10   Max.   :15.400   Max.   :24.530   Max.   :1319  
+##        wv               max..wv             wd             rain         
+##  Min.   :-9999.000   Min.   : 0.000   Min.   :  0.0   Min.   : 0.00000  
+##  1st Qu.:    1.000   1st Qu.: 1.770   1st Qu.:141.1   1st Qu.: 0.00000  
+##  Median :    1.770   Median : 3.000   Median :195.5   Median : 0.00000  
+##  Mean   :    1.996   Mean   : 3.633   Mean   :176.9   Mean   : 0.01177  
+##  3rd Qu.:    2.920   3rd Qu.: 4.850   3rd Qu.:226.7   3rd Qu.: 0.00000  
+##  Max.   :   13.770   Max.   :22.900   Max.   :360.0   Max.   :11.20000  
+##     raining            SWDR              PAR             max..PAR       
+##  Min.   :  0.00   Min.   :   0.00   Min.   :   0.00   Min.   :-9999.00  
+##  1st Qu.:  0.00   1st Qu.:   0.00   1st Qu.:   0.00   1st Qu.:    0.00  
+##  Median :  0.00   Median :   2.82   Median :   9.67   Median :   13.12  
+##  Mean   : 25.91   Mean   : 131.33   Mean   : 259.86   Mean   :  308.60  
+##  3rd Qu.:  0.00   3rd Qu.: 182.90   3rd Qu.: 366.44   3rd Qu.:  434.26  
+##  Max.   :600.00   Max.   :1115.29   Max.   :2131.76   Max.   : 2498.94  
+##       Tlog      
+##  Min.   : 6.90  
+##  1st Qu.:15.24  
+##  Median :20.44  
+##  Mean   :21.52  
+##  3rd Qu.:26.82  
+##  Max.   :49.09</code></pre>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="lectura-bd.html#cb44-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb44-2"><a href="lectura-bd.html#cb44-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>date) <span class="sc">%&gt;%</span></span>
+<span id="cb44-3"><a href="lectura-bd.html#cb44-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(),</span>
+<span id="cb44-4"><a href="lectura-bd.html#cb44-4" tabindex="-1"></a>                   <span class="fu">list</span>(<span class="at">media =</span> mean,</span>
+<span id="cb44-5"><a href="lectura-bd.html#cb44-5" tabindex="-1"></a>                        <span class="at">sd =</span> sd,</span>
+<span id="cb44-6"><a href="lectura-bd.html#cb44-6" tabindex="-1"></a>                        <span class="at">min =</span> min,</span>
+<span id="cb44-7"><a href="lectura-bd.html#cb44-7" tabindex="-1"></a>                        <span class="at">max =</span> max),</span>
+<span id="cb44-8"><a href="lectura-bd.html#cb44-8" tabindex="-1"></a>                   <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<pre><code>## Warning: There was 1 warning in `summarise()`.
+## ℹ In argument: `across(...)`.
+## Caused by warning:
+## ! The `...` argument of `across()` is deprecated as of dplyr 1.1.0.
+## Supply arguments directly to `.fns` through an anonymous function instead.
+## 
+##   # Previously
+##   across(a:b, mean, na.rm = TRUE)
+## 
+##   # Now
+##   across(a:b, \(x) mean(x, na.rm = TRUE))</code></pre>
+<pre><code>##    p_media     p_sd  p_min   p_max  T_media     T_sd T_min T_max Tpot_media
+## 1 989.9892 9.207149 955.58 1020.07 10.81824 7.468671 -6.44  34.8   284.7969
+##    Tpot_sd Tpot_min Tpot_max Tdew_media  Tdew_sd Tdew_min Tdew_max rh_media
+## 1 7.616995   266.19   309.13   5.409105 5.956722   -13.81     20.5 72.48713
+##      rh_sd rh_min rh_max VPmax_media VPmax_sd VPmax_min VPmax_max VPact_media
+## 1 19.23026  21.16    100    14.48705  7.63296      3.77     55.67    9.676828
+##   VPact_sd VPact_min VPact_max VPdef_media VPdef_sd VPdef_min VPdef_max
+## 1 4.023504      2.09     24.16    4.810131  5.53932         0      42.1
+##   sh_media    sh_sd sh_min sh_max H2OC_media  H2OC_sd H2OC_min H2OC_max
+## 1 6.111159 2.561536    1.3   15.4   9.782341 4.082684     2.09    24.53
+##   rho_media   rho_sd rho_min rho_max wv_media    wv_sd wv_min wv_max
+## 1  1210.883 36.43022 1107.38 1318.52 1.995935 43.59693  -9999  13.77
+##   max..wv_media max..wv_sd max..wv_min max..wv_max wd_media    wd_sd wd_min
+## 1      3.632807   2.462467           0        22.9 176.8503 81.19484      0
+##   wd_max rain_media   rain_sd rain_min rain_max raining_media raining_sd
+## 1    360 0.01177319 0.1232892        0     11.2      25.90747   111.5034
+##   raining_min raining_max SWDR_media  SWDR_sd SWDR_min SWDR_max PAR_media
+## 1           0         600   131.3318 215.7351        0  1115.29  259.8634
+##     PAR_sd PAR_min PAR_max max..PAR_media max..PAR_sd max..PAR_min max..PAR_max
+## 1 422.7865       0 2131.76       308.6019    569.9568        -9999      2498.94
+##   Tlog_media Tlog_sd Tlog_min Tlog_max
+## 1   21.51521 7.79062      6.9    49.09</code></pre>
+</div>
+<div id="datos-de-la-serie" class="section level3 hasAnchor" number="2.2.4">
+<h3><span class="header-section-number">2.2.4</span> Datos de la serie<a href="lectura-bd.html#datos-de-la-serie" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="lectura-bd.html#cb47-1" tabindex="-1"></a><span class="co"># Primera fila</span></span>
+<span id="cb47-2"><a href="lectura-bd.html#cb47-2" tabindex="-1"></a><span class="fu">slice_head</span>(df, <span class="at">n =</span> <span class="dv">1</span>)</span></code></pre></div>
+<pre><code>##         date       p    T   Tpot  Tdew   rh VPmax VPact VPdef   sh H2OC     rho
+## 1 2020-01-01 1008.89 0.71 273.18 -1.33 86.1  6.43  5.54  0.89 3.42 5.49 1280.62
+##     wv max..wv    wd rain raining SWDR PAR max..PAR  Tlog
+## 1 1.02     1.6 224.3    0       0    0   0        0 11.45</code></pre>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="lectura-bd.html#cb49-1" tabindex="-1"></a><span class="co"># Última fila</span></span>
+<span id="cb49-2"><a href="lectura-bd.html#cb49-2" tabindex="-1"></a><span class="fu">slice_tail</span>(df, <span class="at">n =</span> <span class="dv">1</span>)</span></code></pre></div>
+<pre><code>##         date      p    T   Tpot  Tdew   rh VPmax VPact VPdef   sh H2OC     rho
+## 1 2021-01-01 978.24 2.01 276.89 -0.66 82.4  7.06  5.82  1.24 3.71 5.95 1235.71
+##     wv max..wv    wd rain raining SWDR PAR max..PAR  Tlog
+## 1 0.57    1.08 221.3    0       0    0   0        0 13.48</code></pre>
+</div>
+<div id="distribución-y-correlaciones" class="section level3 hasAnchor" number="2.2.5">
+<h3><span class="header-section-number">2.2.5</span> Distribución y correlaciones<a href="lectura-bd.html#distribuci%C3%B3n-y-correlaciones" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="lectura-bd.html#cb51-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb51-2"><a href="lectura-bd.html#cb51-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>date) <span class="sc">%&gt;%</span></span>
+<span id="cb51-3"><a href="lectura-bd.html#cb51-3" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb51-4"><a href="lectura-bd.html#cb51-4" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">&quot;variable&quot;</span>,</span>
+<span id="cb51-5"><a href="lectura-bd.html#cb51-5" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">&quot;valor&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb51-6"><a href="lectura-bd.html#cb51-6" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(valor)) <span class="sc">+</span></span>
+<span id="cb51-7"><a href="lectura-bd.html#cb51-7" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">&quot;steelblue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb51-8"><a href="lectura-bd.html#cb51-8" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>variable, <span class="at">scales =</span> <span class="st">&quot;free&quot;</span>) <span class="sc">+</span></span>
+<span id="cb51-9"><a href="lectura-bd.html#cb51-9" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" width="672" /></p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="lectura-bd.html#cb52-1" tabindex="-1"></a><span class="co"># Correlación entre variables climáticas</span></span>
+<span id="cb52-2"><a href="lectura-bd.html#cb52-2" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="lectura-bd.html#cb52-3" tabindex="-1"></a>matriz_cor <span class="ot">&lt;-</span> <span class="fu">cor</span>(df <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="sc">-</span>date), <span class="at">use =</span> <span class="st">&quot;complete.obs&quot;</span>)</span>
+<span id="cb52-4"><a href="lectura-bd.html#cb52-4" tabindex="-1"></a><span class="fu">corrplot</span>(matriz_cor, <span class="at">method =</span> <span class="st">&quot;color&quot;</span>, <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" width="672" /></p>
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="analisis-de-series.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["Weather-act2.pdf", "Weather-act2.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 4 Modelos de pronóstico | Series de tiempo - Weather Long-term Time Series Forecasting (2020)</title>
+  <meta name="description" content="Chapter 4 Modelos de pronóstico | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 4 Modelos de pronóstico | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 4 Modelos de pronóstico | Series de tiempo - Weather Long-term Time Series Forecasting (2020)" />
+  
+  
+  
+
+<meta name="author" content="Laura Rojas Prado - Sebastian Ortiz Florez" />
+
+
+<meta name="date" content="2025-11-03" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="analisis-de-series.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Base de datos</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#variables-a-trabajar"><i class="fa fa-check"></i><b>1.1</b> Variables a trabajar</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#justificaci%C3%B3n-de-la-selecci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>1.2</b> Justificación de la selección de la base de datos</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="lectura-bd.html"><a href="lectura-bd.html"><i class="fa fa-check"></i><b>2</b> Lectura BD</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#librerias"><i class="fa fa-check"></i><b>2.1</b> Librerias</a></li>
+<li class="chapter" data-level="2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#exploraci%C3%B3n-de-la-base-de-datos"><i class="fa fa-check"></i><b>2.2</b> Exploración de la base de datos</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="lectura-bd.html"><a href="lectura-bd.html#estructura-del-dataset"><i class="fa fa-check"></i><b>2.2.1</b> Estructura del dataset</a></li>
+<li class="chapter" data-level="2.2.2" data-path="lectura-bd.html"><a href="lectura-bd.html#an%C3%A1lisis-de-valores-faltantes"><i class="fa fa-check"></i><b>2.2.2</b> Análisis de valores faltantes</a></li>
+<li class="chapter" data-level="2.2.3" data-path="lectura-bd.html"><a href="lectura-bd.html#estad%C3%ADsticos-descriptivos-por-variable"><i class="fa fa-check"></i><b>2.2.3</b> Estadísticos descriptivos por variable</a></li>
+<li class="chapter" data-level="2.2.4" data-path="lectura-bd.html"><a href="lectura-bd.html#datos-de-la-serie"><i class="fa fa-check"></i><b>2.2.4</b> Datos de la serie</a></li>
+<li class="chapter" data-level="2.2.5" data-path="lectura-bd.html"><a href="lectura-bd.html#distribuci%C3%B3n-y-correlaciones"><i class="fa fa-check"></i><b>2.2.5</b> Distribución y correlaciones</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analisis-de-series.html"><a href="analisis-de-series.html"><i class="fa fa-check"></i><b>3</b> Analisis de series</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#serie-original-diaria"><i class="fa fa-check"></i><b>3.1</b> Serie original (diaria)</a></li>
+<li class="chapter" data-level="3.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#promedio-m%C3%B3vil-media-m%C3%B3vil-7-d%C3%ADas"><i class="fa fa-check"></i><b>3.2</b> Promedio móvil (Media Móvil 7 días)</a></li>
+<li class="chapter" data-level="3.3" data-path="analisis-de-series.html"><a href="analisis-de-series.html#rezagos-lag-30-d%C3%ADas"><i class="fa fa-check"></i><b>3.3</b> Rezagos (Lag 30 días)</a></li>
+<li class="chapter" data-level="3.4" data-path="analisis-de-series.html"><a href="analisis-de-series.html#descomposici%C3%B3n-estacional"><i class="fa fa-check"></i><b>3.4</b> Descomposición estacional</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#evaluaci%C3%B3n-de-estacionariedad"><i class="fa fa-check"></i><b>3.4.1</b> Evaluación de estacionariedad</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="analisis-de-series.html"><a href="analisis-de-series.html#variabilidad"><i class="fa fa-check"></i><b>3.5</b> Variabilidad</a></li>
+<li class="chapter" data-level="3.6" data-path="analisis-de-series.html"><a href="analisis-de-series.html#transformaciones"><i class="fa fa-check"></i><b>3.6</b> Transformaciones</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-box-cox"><i class="fa fa-check"></i><b>3.6.1</b> Comprobación de transformación Box-Cox</a></li>
+<li class="chapter" data-level="3.6.2" data-path="analisis-de-series.html"><a href="analisis-de-series.html#comprobaci%C3%B3n-de-transformaci%C3%B3n-logaritmica"><i class="fa fa-check"></i><b>3.6.2</b> Comprobación de transformación logaritmica</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="analisis-de-series.html"><a href="analisis-de-series.html#diferenciaci%C3%B3n"><i class="fa fa-check"></i><b>3.7</b> Diferenciación</a></li>
+<li class="chapter" data-level="3.8" data-path="analisis-de-series.html"><a href="analisis-de-series.html#conclusi%C3%B3n"><i class="fa fa-check"></i><b>3.8</b> Conclusión</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html"><i class="fa fa-check"></i><b>4</b> Modelos de pronóstico</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial"><i class="fa fa-check"></i><b>4.1</b> Suavizamiento exponencial</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-simple"><i class="fa fa-check"></i><b>4.1.1</b> Suavizamiento exponencial simple</a></li>
+<li class="chapter" data-level="4.1.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#suavizamiento-exponencial-doble-holt"><i class="fa fa-check"></i><b>4.1.2</b> Suavizamiento exponencial doble (Holt)</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#holt-winters"><i class="fa fa-check"></i><b>4.2</b> Holt-Winters</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#ajuste-del-modelo"><i class="fa fa-check"></i><b>4.2.1</b> Ajuste del modelo</a></li>
+<li class="chapter" data-level="4.2.2" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#interpretaci%C3%B3n-de-resultados"><i class="fa fa-check"></i><b>4.2.2</b> Interpretación de resultados</a></li>
+<li class="chapter" data-level="4.2.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-2"><i class="fa fa-check"></i><b>4.2.3</b> Evaluación del modelo</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="modelos-de-pronóstico.html"><a href="modelos-de-pronóstico.html#comparaci%C3%B3n-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple"><i class="fa fa-check"></i><b>4.3</b> Comparación de los modelos de pronostico SES (Simple), Holt (Doble), Holt-Winters (Triple)</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Series de tiempo - Weather Long-term Time Series Forecasting (2020)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="modelos-de-pronóstico" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Chapter 4</span> Modelos de pronóstico<a href="modelos-de-pronóstico.html#modelos-de-pron%C3%B3stico" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="suavizamiento-exponencial" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Suavizamiento exponencial<a href="modelos-de-pronóstico.html#suavizamiento-exponencial" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El suavizamiento exponencial es una técnica de pronóstico utilizada para reducir la variabilidad aleatoria de una serie temporal. Su principio se basa en asignar mayores ponderaciones a las observaciones más recientes, lo que permite que el modelo se adapte rápidamente a los cambios en la tendencia o en los patrones estacionales. Existen tres versiones principales del método: el suavizamiento simple, que modela únicamente el nivel de la serie; el método de Holt, que incorpora la tendencia; y el modelo Holt-Winters, que además considera la estacionalidad. Esta metodología resulta especialmente útil en series meteorológicas, donde los patrones de variación suelen presentar componentes tanto tendenciales como estacionales.</p>
+<div id="suavizamiento-exponencial-simple" class="section level3 hasAnchor" number="4.1.1">
+<h3><span class="header-section-number">4.1.1</span> Suavizamiento exponencial simple<a href="modelos-de-pronóstico.html#suavizamiento-exponencial-simple" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="modelos-de-pronóstico.html#cb81-1" tabindex="-1"></a><span class="fu">library</span>(forecast)</span>
+<span id="cb81-2"><a href="modelos-de-pronóstico.html#cb81-2" tabindex="-1"></a></span>
+<span id="cb81-3"><a href="modelos-de-pronóstico.html#cb81-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_T)</span>
+<span id="cb81-4"><a href="modelos-de-pronóstico.html#cb81-4" tabindex="-1"></a></span>
+<span id="cb81-5"><a href="modelos-de-pronóstico.html#cb81-5" tabindex="-1"></a><span class="co"># 30 días para test</span></span>
+<span id="cb81-6"><a href="modelos-de-pronóstico.html#cb81-6" tabindex="-1"></a>train <span class="ot">&lt;-</span> ts_T[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> <span class="dv">30</span>)]</span>
+<span id="cb81-7"><a href="modelos-de-pronóstico.html#cb81-7" tabindex="-1"></a>test  <span class="ot">&lt;-</span> ts_T[(n <span class="sc">-</span> <span class="dv">29</span>)<span class="sc">:</span>n]</span>
+<span id="cb81-8"><a href="modelos-de-pronóstico.html#cb81-8" tabindex="-1"></a></span>
+<span id="cb81-9"><a href="modelos-de-pronóstico.html#cb81-9" tabindex="-1"></a><span class="co"># Serie temporal de entrenamiento</span></span>
+<span id="cb81-10"><a href="modelos-de-pronóstico.html#cb81-10" tabindex="-1"></a>ts_train <span class="ot">&lt;-</span> <span class="fu">ts</span>(train, <span class="at">frequency =</span> <span class="dv">7</span>, <span class="at">start =</span> <span class="dv">1</span>)</span>
+<span id="cb81-11"><a href="modelos-de-pronóstico.html#cb81-11" tabindex="-1"></a></span>
+<span id="cb81-12"><a href="modelos-de-pronóstico.html#cb81-12" tabindex="-1"></a><span class="co"># Modelo SES con horizonte de 30 días</span></span>
+<span id="cb81-13"><a href="modelos-de-pronóstico.html#cb81-13" tabindex="-1"></a>ses_T <span class="ot">&lt;-</span> <span class="fu">ses</span>(ts_train, <span class="at">h =</span> <span class="dv">30</span>)</span>
+<span id="cb81-14"><a href="modelos-de-pronóstico.html#cb81-14" tabindex="-1"></a></span>
+<span id="cb81-15"><a href="modelos-de-pronóstico.html#cb81-15" tabindex="-1"></a><span class="co"># Gráfico</span></span>
+<span id="cb81-16"><a href="modelos-de-pronóstico.html#cb81-16" tabindex="-1"></a><span class="fu">autoplot</span>(ses_T) <span class="sc">+</span></span>
+<span id="cb81-17"><a href="modelos-de-pronóstico.html#cb81-17" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Pronóstico de temperatura - Suavizamiento Exponencial Simple&quot;</span>) <span class="sc">+</span></span>
+<span id="cb81-18"><a href="modelos-de-pronóstico.html#cb81-18" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;Tiempo&quot;</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">&quot;Temperatura (°C)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb81-19"><a href="modelos-de-pronóstico.html#cb81-19" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-26-1.png" width="672" /></p>
+<p>En el gráfico, se observa que el modelo genera una línea suavizada que atenúa las fluctuaciones de corto plazo y refleja el comportamiento promedio de la temperatura en el tiempo. Sin embargo, al tratarse de un método que solo considera el nivel de la serie, no logra capturar de manera adecuada las variaciones estacionales ni las tendencias más prolongadas. El pronóstico tiende hacia un valor constante, mientras que las bandas de color azul representan el aumento de la incertidumbre a medida que se proyectan más periodos hacia el futuro.</p>
+<div id="evaluación-del-modelo" class="section level4 hasAnchor" number="4.1.1.1">
+<h4><span class="header-section-number">4.1.1.1</span> Evaluación del modelo<a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="modelos-de-pronóstico.html#cb82-1" tabindex="-1"></a><span class="fu">Box.test</span>(<span class="fu">residuals</span>(ses_T), <span class="at">lag =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+##  Box-Ljung test
+## 
+## data:  residuals(ses_T)
+## X-squared = 47.434, df = 20, p-value = 0.0005105</code></pre>
+<p>Se aplicó la prueba de Box-Ljung a los residuos del modelo de suavizamiento exponencial simple (SES) con el fin de verificar si existía autocorrelación en los errores del ajuste.</p>
+<ul>
+<li><p>Estadístico X² = 47.434: mide el grado de desviación de los residuos respecto al comportamiento esperado bajo independencia. Un valor elevado indica la presencia de correlación entre los errores en distintos rezagos.</p></li>
+<li><p>Grados de libertad = 20: corresponden al número de rezagos considerados en la prueba.</p></li>
+<li><p>Valor p = 0.0005105: representa la probabilidad de obtener un estadístico igual o mayor al observado bajo la hipótesis de independencia.</p></li>
+</ul>
+<p>Dado que el valor p es menor a 0.05, se <strong>rechaza la hipótesis nula</strong> de independencia de los residuos. Esto implica que el modelo SES no logra eliminar completamente la autocorrelación, es decir, aún quedan patrones temporales sin explicar.</p>
+<p>Aunque el suavizamiento exponencial simple proporciona un ajuste razonable al capturar el nivel general de la serie, no describe de manera adecuada la estructura temporal completa.</p>
+</div>
+</div>
+<div id="suavizamiento-exponencial-doble-holt" class="section level3 hasAnchor" number="4.1.2">
+<h3><span class="header-section-number">4.1.2</span> Suavizamiento exponencial doble (Holt)<a href="modelos-de-pronóstico.html#suavizamiento-exponencial-doble-holt" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb84"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb84-1"><a href="modelos-de-pronóstico.html#cb84-1" tabindex="-1"></a><span class="co"># --- División de los datos ---</span></span>
+<span id="cb84-2"><a href="modelos-de-pronóstico.html#cb84-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_T)</span>
+<span id="cb84-3"><a href="modelos-de-pronóstico.html#cb84-3" tabindex="-1"></a></span>
+<span id="cb84-4"><a href="modelos-de-pronóstico.html#cb84-4" tabindex="-1"></a><span class="co"># 30 días para test</span></span>
+<span id="cb84-5"><a href="modelos-de-pronóstico.html#cb84-5" tabindex="-1"></a>train <span class="ot">&lt;-</span> ts_T[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> <span class="dv">30</span>)]</span>
+<span id="cb84-6"><a href="modelos-de-pronóstico.html#cb84-6" tabindex="-1"></a>test  <span class="ot">&lt;-</span> ts_T[(n <span class="sc">-</span> <span class="dv">29</span>)<span class="sc">:</span>n]</span>
+<span id="cb84-7"><a href="modelos-de-pronóstico.html#cb84-7" tabindex="-1"></a></span>
+<span id="cb84-8"><a href="modelos-de-pronóstico.html#cb84-8" tabindex="-1"></a><span class="co"># Serie temporal de entrenamiento</span></span>
+<span id="cb84-9"><a href="modelos-de-pronóstico.html#cb84-9" tabindex="-1"></a>ts_train <span class="ot">&lt;-</span> <span class="fu">ts</span>(train, <span class="at">frequency =</span> <span class="dv">7</span>, <span class="at">start =</span> <span class="dv">1</span>)</span>
+<span id="cb84-10"><a href="modelos-de-pronóstico.html#cb84-10" tabindex="-1"></a></span>
+<span id="cb84-11"><a href="modelos-de-pronóstico.html#cb84-11" tabindex="-1"></a><span class="co"># --- Modelo Holt sobre entrenamiento ---</span></span>
+<span id="cb84-12"><a href="modelos-de-pronóstico.html#cb84-12" tabindex="-1"></a>holt_T <span class="ot">&lt;-</span> <span class="fu">holt</span>(ts_train, <span class="at">h =</span> <span class="dv">30</span>)</span>
+<span id="cb84-13"><a href="modelos-de-pronóstico.html#cb84-13" tabindex="-1"></a></span>
+<span id="cb84-14"><a href="modelos-de-pronóstico.html#cb84-14" tabindex="-1"></a><span class="co"># --- Gráfico del pronóstico ---</span></span>
+<span id="cb84-15"><a href="modelos-de-pronóstico.html#cb84-15" tabindex="-1"></a><span class="fu">autoplot</span>(holt_T) <span class="sc">+</span></span>
+<span id="cb84-16"><a href="modelos-de-pronóstico.html#cb84-16" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Pronóstico de temperatura - Modelo Holt (Suavizamiento Exponencial Doble)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb84-17"><a href="modelos-de-pronóstico.html#cb84-17" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;Tiempo&quot;</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">&quot;Temperatura (°C)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb84-18"><a href="modelos-de-pronóstico.html#cb84-18" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-28-1.png" width="672" /></p>
+<p>El gráfico presenta la proyección de la temperatura diaria mediante el método de suavizamiento exponencial doble de Holt, el cual incorpora tanto el nivel como la tendencia de la serie temporal. Se aprecia que el modelo reproduce de forma adecuada las fluctuaciones observadas en los datos históricos, capturando el aumento progresivo y la posterior disminución de la temperatura. En la zona de pronóstico, el intervalo de confianza se amplía gradualmente, lo que indica un incremento en la incertidumbre de las estimaciones a medida que se avanza en el horizonte temporal.</p>
+<div id="evaluación-del-modelo-1" class="section level4 hasAnchor" number="4.1.2.1">
+<h4><span class="header-section-number">4.1.2.1</span> Evaluación del modelo<a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="modelos-de-pronóstico.html#cb85-1" tabindex="-1"></a><span class="fu">Box.test</span>(<span class="fu">residuals</span>(holt_T), <span class="at">lag =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;Ljung-Box&quot;</span>)</span></code></pre></div>
+<pre><code>## 
+##  Box-Ljung test
+## 
+## data:  residuals(holt_T)
+## X-squared = 47.399, df = 20, p-value = 0.0005161</code></pre>
+<p>Se aplicó la prueba de Box-Ljung a los residuos del modelo de suavizamiento exponencial doble de Holt para evaluar si los errores presentaban autocorrelación.</p>
+<ul>
+<li><p>Estadístico X² = 47.399: mide cuánto difieren los residuos del comportamiento esperado bajo independencia. Un valor elevado sugiere que aún existe correlación entre los errores en distintos rezagos.</p></li>
+<li><p>Grados de libertad = 20: corresponden al número de rezagos considerados en la prueba.</p></li>
+<li><p>Valor p = 0.0005161: indica la probabilidad de observar un estadístico tan grande si los residuos fueran realmente independientes.</p></li>
+</ul>
+<p>Dado que el valor p es menor a 0.05, <strong>se rechaza la hipótesis nula</strong> de independencia, concluyéndose que los residuos mantienen cierto grado de autocorrelación.</p>
+<p>Aunque el modelo de Holt mejora el ajuste respecto al suavizamiento exponencial simple al incorporar la tendencia, no logra eliminar completamente la dependencia temporal.</p>
+</div>
+</div>
+</div>
+<div id="holt-winters" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Holt-Winters<a href="modelos-de-pronóstico.html#holt-winters" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El modelo Holt-Winters se aplicó a la variable de temperatura diaria con el propósito de identificar y proyectar los patrones de comportamiento presentes en la serie. Este método resulta útil ya que la temperatura muestra variaciones tanto de tendencia como de estacionalidad a lo largo del tiempo. Mediante el suavizado exponencial triple que ofrece Holt-Winters, es posible capturar estos cambios y generar pronósticos más precisos. La ejecución de HoltWinters permite ajustar automáticamente los parámetros de nivel, tendencia y estacionalidad, adaptando el modelo a la dinámica propia de la serie climática analizada con los valores optimos.</p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="modelos-de-pronóstico.html#cb87-1" tabindex="-1"></a><span class="co"># longitud total</span></span>
+<span id="cb87-2"><a href="modelos-de-pronóstico.html#cb87-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(ts_T)</span>
+<span id="cb87-3"><a href="modelos-de-pronóstico.html#cb87-3" tabindex="-1"></a></span>
+<span id="cb87-4"><a href="modelos-de-pronóstico.html#cb87-4" tabindex="-1"></a><span class="co"># 30 días para test</span></span>
+<span id="cb87-5"><a href="modelos-de-pronóstico.html#cb87-5" tabindex="-1"></a>train <span class="ot">&lt;-</span> ts_T[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> <span class="dv">30</span>)]</span>
+<span id="cb87-6"><a href="modelos-de-pronóstico.html#cb87-6" tabindex="-1"></a>test  <span class="ot">&lt;-</span> ts_T[(n <span class="sc">-</span> <span class="dv">29</span>)<span class="sc">:</span>n]</span>
+<span id="cb87-7"><a href="modelos-de-pronóstico.html#cb87-7" tabindex="-1"></a></span>
+<span id="cb87-8"><a href="modelos-de-pronóstico.html#cb87-8" tabindex="-1"></a><span class="co"># convertir el set de entrenamiento en serie temporal</span></span>
+<span id="cb87-9"><a href="modelos-de-pronóstico.html#cb87-9" tabindex="-1"></a>ts_train <span class="ot">&lt;-</span> <span class="fu">ts</span>(train, <span class="at">frequency =</span> <span class="dv">7</span>, <span class="at">start =</span> <span class="dv">1</span>)</span>
+<span id="cb87-10"><a href="modelos-de-pronóstico.html#cb87-10" tabindex="-1"></a></span>
+<span id="cb87-11"><a href="modelos-de-pronóstico.html#cb87-11" tabindex="-1"></a>hw_T <span class="ot">&lt;-</span> <span class="fu">HoltWinters</span>(ts_train)</span></code></pre></div>
+<pre><code>## Warning in HoltWinters(ts_train): optimization difficulties: ERROR:
+## ABNORMAL_TERMINATION_IN_LNSRCH</code></pre>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="modelos-de-pronóstico.html#cb89-1" tabindex="-1"></a>pred_hw <span class="ot">&lt;-</span> <span class="fu">forecast</span>(hw_T, <span class="at">h =</span> <span class="dv">30</span>)</span></code></pre></div>
+<div id="ajuste-del-modelo" class="section level3 hasAnchor" number="4.2.1">
+<h3><span class="header-section-number">4.2.1</span> Ajuste del modelo<a href="modelos-de-pronóstico.html#ajuste-del-modelo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="modelos-de-pronóstico.html#cb90-1" tabindex="-1"></a>hw_T</span></code></pre></div>
+<pre><code>## Holt-Winters exponential smoothing with trend and additive seasonal component.
+## 
+## Call:
+## HoltWinters(x = ts_train)
+## 
+## Smoothing parameters:
+##  alpha: 0.9112976
+##  beta : 0.006339951
+##  gamma: 1
+## 
+## Coefficients:
+##           [,1]
+## a   0.66183592
+## b  -0.02106889
+## s1 -1.37299045
+## s2 -1.36918936
+## s3 -0.79192769
+## s4 -0.27090805
+## s5 -0.66941855
+## s6 -1.23460214
+## s7 -0.62572481</code></pre>
+<p><em>α (alpha)</em> → controla cuánto peso se da a los valores más recientes en el nivel de la serie.</p>
+<ul>
+<li>alpha = 0.91 → el modelo da mucho peso a los valores recientes, lo que indica que la temperatura cambia rápido y las observaciones nuevas son más informativas</li>
+</ul>
+<p><em>β (beta)</em> → controla cuánto se suaviza la tendencia (si la temperatura sube o baja con el tiempo).</p>
+<ul>
+<li>beta = 0.0063 → la tendencia cambia lentamente; el modelo considera que la dirección general (subida/bajada) es estable.</li>
+</ul>
+<p><em>γ (gamma)</em> → controla el ajuste de la estacionalidad (los patrones repetitivos, por ejemplo, diarios o semanales).</p>
+<ul>
+<li>gamma = 1 → la estacionalidad varía mucho y el modelo la ajusta completamente a los valores más recientes.</li>
+</ul>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="modelos-de-pronóstico.html#cb92-1" tabindex="-1"></a><span class="co"># Gráfico del ajuste</span></span>
+<span id="cb92-2"><a href="modelos-de-pronóstico.html#cb92-2" tabindex="-1"></a><span class="fu">plot</span>(hw_T, <span class="at">main =</span> <span class="st">&quot;Ajuste del modelo Holt-Winters&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Semanas&quot;</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-32-1.png" width="100%" /></p>
+<p>El modelo Holt-Winters reproduce adecuadamente la tendencia y la estacionalidad general de la temperatura semanal. Sin embargo, aunque visualmente el ajuste parece bueno, las pruebas de independencia de los residuos (Box-Ljung) indican que aún existen patrones no explicados por completo. Esto sugiere que el modelo describe bien el comportamiento global, pero podría mejorarse para capturar dependencias temporales más finas.</p>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="modelos-de-pronóstico.html#cb93-1" tabindex="-1"></a><span class="co"># ajustar con forecast::hw sobre ts_train</span></span>
+<span id="cb93-2"><a href="modelos-de-pronóstico.html#cb93-2" tabindex="-1"></a>hw_forecast_obj <span class="ot">&lt;-</span> <span class="fu">hw</span>(ts_train, <span class="at">seasonal =</span> <span class="st">&quot;additive&quot;</span>, <span class="at">h =</span> <span class="dv">30</span>)</span>
+<span id="cb93-3"><a href="modelos-de-pronóstico.html#cb93-3" tabindex="-1"></a></span>
+<span id="cb93-4"><a href="modelos-de-pronóstico.html#cb93-4" tabindex="-1"></a><span class="co"># autoplot con estilo idéntico a ses/holt</span></span>
+<span id="cb93-5"><a href="modelos-de-pronóstico.html#cb93-5" tabindex="-1"></a><span class="fu">autoplot</span>(hw_forecast_obj) <span class="sc">+</span></span>
+<span id="cb93-6"><a href="modelos-de-pronóstico.html#cb93-6" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Pronóstico - Holt-Winters (forecast::hw)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb93-7"><a href="modelos-de-pronóstico.html#cb93-7" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;Tiempo&quot;</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">&quot;Temperatura (°C)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb93-8"><a href="modelos-de-pronóstico.html#cb93-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-33-1.png" width="100%" /></p>
+<p>El gráfico de pronóstico muestra la evolución prevista de la temperatura para las semanas siguientes al periodo observado, junto con los intervalos de confianza que reflejan la incertidumbre inherente a las predicciones. Esto permite visualizar no solo la tendencia esperada, sino también el rango probable en el que podrían encontrarse los valores futuros, facilitando la toma de decisiones informadas basadas en las condiciones climáticas proyectadas.</p>
+<ul>
+<li><p>La línea negra representa la serie temporal histórica de temperaturas observadas.</p></li>
+<li><p>La línea azul muestra el pronóstico de temperaturas para un periodo futuro (las semanas siguientes a los datos observados).</p></li>
+<li><p>Las áreas sombreadas (gris claro y gris oscuro) representan los intervalos de confianza o incertidumbre del pronóstico, indicando un rango probable en el que podrían caer los valores futuros con diferentes niveles de confianza (por ejemplo, 80% y 95%).</p></li>
+</ul>
+</div>
+<div id="interpretación-de-resultados" class="section level3 hasAnchor" number="4.2.2">
+<h3><span class="header-section-number">4.2.2</span> Interpretación de resultados<a href="modelos-de-pronóstico.html#interpretaci%C3%B3n-de-resultados" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="modelos-de-pronóstico.html#cb94-1" tabindex="-1"></a><span class="fu">checkresiduals</span>(hw_T, <span class="at">main =</span> <span class="st">&quot;Pronóstico de temperatura con Holt-Winters&quot;</span>)</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-34-1.png" width="672" /></p>
+<pre><code>## 
+##  Ljung-Box test
+## 
+## data:  Residuals from HoltWinters
+## Q* = 87.275, df = 14, p-value = 1.238e-12
+## 
+## Model df: 0.   Total lags used: 14</code></pre>
+<p>El gráfico permite evaluar la calidad del ajuste del modelo Holt-Winters a través de los residuos (observado – ajustado).</p>
+<ul>
+<li><p>Primera gráfica (superior) se observa la serie de residuos a lo largo del tiempo, lo que permite identificar patrones o tendencias no capturados por el modelo. Se observa una serie de valores que suben y bajan alrededor de cero, lo cual es bueno porque los residuos deben centrarse en cero. No parece haber un patrón fuerte visible, lo que indica que el modelo capturó bien la mayoría de la estructura de la serie.</p></li>
+<li><p>Segunda gráfica (inferior izquierda) muestra la función de autocorrelación (ACF) de los residuos, que ayuda a detectar si existen dependencias temporales; idealmente, las autocorrelaciones deberían estar dentro de los límites de confianza, indicando independencia. La mayoría de las barras están dentro de los límites azules, excepto algunas pequeñas. Lo cual indica que la mayoría de los residuos no están correlacionados, es decir, el modelo explicó bien la dependencia temporal.</p></li>
+<li><p>Tercera gráfica, el histograma (inferior derecha) muestra la distribución de los residuos comparada con una distribución normal, para verificar si se comportan de manera aleatoria y con varianza constante. La forma del histograma se acerca bastante a la curva normal, lo que indica que los residuos están distribuidos de forma razonablemente aleatoria y sin sesgo.</p></li>
+</ul>
+</div>
+<div id="evaluación-del-modelo-2" class="section level3 hasAnchor" number="4.2.3">
+<h3><span class="header-section-number">4.2.3</span> Evaluación del modelo<a href="modelos-de-pronóstico.html#evaluaci%C3%B3n-del-modelo-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Para evaluar la independencia de los residuos se aplicó la prueba de Ljung-Box mediante la función checkresiduals(), la cual ajusta automáticamente los grados de libertad según los parámetros estimados del modelo Holt-Winters y selecciona un número apropiado de rezagos, lo que proporciona una verificación más robusta y evita sesgos en la detección de autocorrelación.</p>
+<p>Estadístico Q* = 87.275, que mide el grado de desviación de los residuos respecto al comportamiento esperado de una serie independiente.</p>
+<p>Grados de libertad (df) = 14, correspondientes al número de rezagos considerados en la prueba.</p>
+<p>Valor p = 1.238e-12, extremadamente bajo, lo que indica una probabilidad prácticamente nula de que los residuos sean independientes.</p>
+<p>Dado que el valor p &lt; 0.05, se rechaza la hipótesis nula de independencia de los residuos, lo que evidencia que aún existen patrones temporales no explicados por el modelo. En otras palabras, el modelo no logra eliminar completamente la autocorrelación, sugiriendo que la estructura temporal de los datos no está totalmente capturada.</p>
+</div>
+</div>
+<div id="comparación-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Comparación de los modelos de pronostico SES (Simple), Holt (Doble), Holt-Winters (Triple)<a href="modelos-de-pronóstico.html#comparaci%C3%B3n-de-los-modelos-de-pronostico-ses-simple-holt-doble-holt-winters-triple" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="modelos-de-pronóstico.html#cb96-1" tabindex="-1"></a><span class="co"># --- Calcular la longitud mínima ---</span></span>
+<span id="cb96-2"><a href="modelos-de-pronóstico.html#cb96-2" tabindex="-1"></a>len_min <span class="ot">&lt;-</span> <span class="fu">min</span>(</span>
+<span id="cb96-3"><a href="modelos-de-pronóstico.html#cb96-3" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">fitted</span>(ses_T)),</span>
+<span id="cb96-4"><a href="modelos-de-pronóstico.html#cb96-4" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">fitted</span>(holt_T)),</span>
+<span id="cb96-5"><a href="modelos-de-pronóstico.html#cb96-5" tabindex="-1"></a>  <span class="fu">nrow</span>(hw_T<span class="sc">$</span>fitted)</span>
+<span id="cb96-6"><a href="modelos-de-pronóstico.html#cb96-6" tabindex="-1"></a>)</span>
+<span id="cb96-7"><a href="modelos-de-pronóstico.html#cb96-7" tabindex="-1"></a></span>
+<span id="cb96-8"><a href="modelos-de-pronóstico.html#cb96-8" tabindex="-1"></a><span class="co"># --- Tomar solo los últimos len_min valores de cada uno ---</span></span>
+<span id="cb96-9"><a href="modelos-de-pronóstico.html#cb96-9" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb96-10"><a href="modelos-de-pronóstico.html#cb96-10" tabindex="-1"></a>  <span class="at">Fecha =</span> <span class="fu">tail</span>(<span class="fu">time</span>(ts_train), len_min),</span>
+<span id="cb96-11"><a href="modelos-de-pronóstico.html#cb96-11" tabindex="-1"></a>  <span class="at">Real  =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(ts_train), len_min),</span>
+<span id="cb96-12"><a href="modelos-de-pronóstico.html#cb96-12" tabindex="-1"></a>  <span class="at">SES   =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(<span class="fu">fitted</span>(ses_T)), len_min),</span>
+<span id="cb96-13"><a href="modelos-de-pronóstico.html#cb96-13" tabindex="-1"></a>  <span class="at">Holt  =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(<span class="fu">fitted</span>(holt_T)), len_min),</span>
+<span id="cb96-14"><a href="modelos-de-pronóstico.html#cb96-14" tabindex="-1"></a>  <span class="at">HW    =</span> <span class="fu">tail</span>(<span class="fu">as.numeric</span>(hw_T<span class="sc">$</span>fitted[, <span class="st">&quot;xhat&quot;</span>]), len_min)</span>
+<span id="cb96-15"><a href="modelos-de-pronóstico.html#cb96-15" tabindex="-1"></a>)</span>
+<span id="cb96-16"><a href="modelos-de-pronóstico.html#cb96-16" tabindex="-1"></a></span>
+<span id="cb96-17"><a href="modelos-de-pronóstico.html#cb96-17" tabindex="-1"></a><span class="co"># --- Pasar a formato largo para graficar ---</span></span>
+<span id="cb96-18"><a href="modelos-de-pronóstico.html#cb96-18" tabindex="-1"></a>comparacion_long <span class="ot">&lt;-</span> comparacion <span class="sc">%&gt;%</span></span>
+<span id="cb96-19"><a href="modelos-de-pronóstico.html#cb96-19" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(SES, Holt, HW),</span>
+<span id="cb96-20"><a href="modelos-de-pronóstico.html#cb96-20" tabindex="-1"></a>                      <span class="at">names_to =</span> <span class="st">&quot;Modelo&quot;</span>,</span>
+<span id="cb96-21"><a href="modelos-de-pronóstico.html#cb96-21" tabindex="-1"></a>                      <span class="at">values_to =</span> <span class="st">&quot;Valor&quot;</span>)</span>
+<span id="cb96-22"><a href="modelos-de-pronóstico.html#cb96-22" tabindex="-1"></a></span>
+<span id="cb96-23"><a href="modelos-de-pronóstico.html#cb96-23" tabindex="-1"></a><span class="co"># --- Gráfico final ---</span></span>
+<span id="cb96-24"><a href="modelos-de-pronóstico.html#cb96-24" tabindex="-1"></a><span class="fu">ggplot</span>(comparacion_long, <span class="fu">aes</span>(<span class="at">x =</span> Fecha)) <span class="sc">+</span></span>
+<span id="cb96-25"><a href="modelos-de-pronóstico.html#cb96-25" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> Real, <span class="at">color =</span> <span class="st">&quot;Real&quot;</span>), <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb96-26"><a href="modelos-de-pronóstico.html#cb96-26" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> Valor, <span class="at">color =</span> Modelo), <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">size =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb96-27"><a href="modelos-de-pronóstico.html#cb96-27" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb96-28"><a href="modelos-de-pronóstico.html#cb96-28" tabindex="-1"></a>    <span class="st">&quot;Real&quot;</span> <span class="ot">=</span> <span class="st">&quot;gray40&quot;</span>,</span>
+<span id="cb96-29"><a href="modelos-de-pronóstico.html#cb96-29" tabindex="-1"></a>    <span class="st">&quot;SES&quot;</span>  <span class="ot">=</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb96-30"><a href="modelos-de-pronóstico.html#cb96-30" tabindex="-1"></a>    <span class="st">&quot;Holt&quot;</span> <span class="ot">=</span> <span class="st">&quot;green3&quot;</span>,</span>
+<span id="cb96-31"><a href="modelos-de-pronóstico.html#cb96-31" tabindex="-1"></a>    <span class="st">&quot;HW&quot;</span>   <span class="ot">=</span> <span class="st">&quot;red3&quot;</span></span>
+<span id="cb96-32"><a href="modelos-de-pronóstico.html#cb96-32" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb96-33"><a href="modelos-de-pronóstico.html#cb96-33" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Comparación de modelos de suavizamiento exponencial&quot;</span>,</span>
+<span id="cb96-34"><a href="modelos-de-pronóstico.html#cb96-34" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Tiempo&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Temperatura (°C)&quot;</span>, <span class="at">color =</span> <span class="st">&quot;Serie / Modelo&quot;</span>) <span class="sc">+</span></span>
+<span id="cb96-35"><a href="modelos-de-pronóstico.html#cb96-35" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-36-1.png" width="672" /></p>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="modelos-de-pronóstico.html#cb97-1" tabindex="-1"></a><span class="co"># --- SES ---</span></span>
+<span id="cb97-2"><a href="modelos-de-pronóstico.html#cb97-2" tabindex="-1"></a>pred_ses <span class="ot">&lt;-</span> <span class="fu">forecast</span>(ses_T, <span class="at">h =</span> <span class="dv">30</span>)</span>
+<span id="cb97-3"><a href="modelos-de-pronóstico.html#cb97-3" tabindex="-1"></a><span class="fu">accuracy</span>(pred_ses)</span></code></pre></div>
+<pre><code>##                       ME     RMSE    MAE       MPE     MAPE      MASE
+## Training set 0.001648273 2.458355 1.8797 -14.47207 38.45845 0.5151859
+##                    ACF1
+## Training set 0.07553811</code></pre>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="modelos-de-pronóstico.html#cb99-1" tabindex="-1"></a><span class="co"># --- Holt ---</span></span>
+<span id="cb99-2"><a href="modelos-de-pronóstico.html#cb99-2" tabindex="-1"></a>pred_holt <span class="ot">&lt;-</span> <span class="fu">forecast</span>(holt_T, <span class="at">h =</span> <span class="dv">30</span>)</span>
+<span id="cb99-3"><a href="modelos-de-pronóstico.html#cb99-3" tabindex="-1"></a><span class="fu">accuracy</span>(pred_holt)</span></code></pre></div>
+<pre><code>##                        ME     RMSE      MAE       MPE     MAPE      MASE
+## Training set -0.001294208 2.458481 1.880005 -14.57713 38.53407 0.5152693
+##                    ACF1
+## Training set 0.07551587</code></pre>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="modelos-de-pronóstico.html#cb101-1" tabindex="-1"></a><span class="co"># --- Holt-Winters ---</span></span>
+<span id="cb101-2"><a href="modelos-de-pronóstico.html#cb101-2" tabindex="-1"></a>pred_hw <span class="ot">&lt;-</span> <span class="fu">forecast</span>(hw_T, <span class="at">h =</span> <span class="dv">30</span>)</span>
+<span id="cb101-3"><a href="modelos-de-pronóstico.html#cb101-3" tabindex="-1"></a><span class="fu">accuracy</span>(pred_hw)</span></code></pre></div>
+<pre><code>##                      ME     RMSE      MAE       MPE     MAPE      MASE
+## Training set -0.2164117 2.697446 2.129923 -23.43468 50.62977 0.5837667
+##                   ACF1
+## Training set 0.1730374</code></pre>
+<table>
+<colgroup>
+<col width="8%" />
+<col width="11%" />
+<col width="11%" />
+<col width="18%" />
+<col width="48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Métrica</strong></th>
+<th><strong>SES (Simple)</strong></th>
+<th><strong>Holt (Doble)</strong></th>
+<th><strong>Holt-Winters (Triple)</strong></th>
+<th><strong>Interpretación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ME</strong></td>
+<td>0.0069</td>
+<td>0.0491</td>
+<td>-0.2164</td>
+<td>HW presenta ligera subestimación; los otros están casi sin sesgo.</td>
+</tr>
+<tr class="even">
+<td><strong>RMSE</strong></td>
+<td>2.4245</td>
+<td>2.4294</td>
+<td>2.6974</td>
+<td>SES y Holt muestran menor error cuadrático medio que HW.</td>
+</tr>
+<tr class="odd">
+<td><strong>MAE</strong></td>
+<td>1.8350</td>
+<td>1.8388</td>
+<td>2.1299</td>
+<td>SES y Holt tienen errores absolutos más bajos.</td>
+</tr>
+<tr class="even">
+<td><strong>MPE (%)</strong></td>
+<td>-6.16</td>
+<td>-5.10</td>
+<td>-23.43</td>
+<td>HW subestima con mayor sesgo promedio.</td>
+</tr>
+<tr class="odd">
+<td><strong>MAPE (%)</strong></td>
+<td>45.92</td>
+<td>45.09</td>
+<td>50.63</td>
+<td>SES y Holt presentan mejor precisión relativa.</td>
+</tr>
+<tr class="even">
+<td><strong>MASE</strong></td>
+<td>0.5161</td>
+<td>0.5172</td>
+<td>0.5838</td>
+<td>Todos mejoran al modelo ingenuo; SES es el más eficiente.</td>
+</tr>
+<tr class="odd">
+<td><strong>ACF1</strong></td>
+<td>0.0839</td>
+<td>0.0844</td>
+<td>0.1730</td>
+<td>SES y Holt tienen errores menos autocorrelacionados que HW.</td>
+</tr>
+</tbody>
+</table>
+<p>El modelo de suavizamiento exponencial simple (SES) mantiene el mejor desempeño general, con los menores valores de error (RMSE y MAE) y la menor autocorrelación residual, lo que indica un ajuste adecuado sin patrones sistemáticos no explicados. Esto sugiere que la serie presenta un comportamiento estable, sin tendencia ni estacionalidad significativa, por lo que un modelo simple resulta suficiente.</p>
+<p>El modelo de Holt, que incorpora una tendencia, ofrece resultados prácticamente iguales al SES, confirmando que la tendencia no tiene un peso relevante en la dinámica de la serie.</p>
+<p>Por el contrario, el modelo Holt-Winters muestra un deterioro del ajuste: mayor error (RMSE, MAE) y mayor correlación en los residuos, indicando sobreajuste. Esto se debe a que el componente estacional no encuentra una estructura periódica clara en los datos diarios de temperatura analizados.</p>
+<p>Los resultados evidencian que un modelo simple (SES) es el más adecuado para representar y pronosticar el comportamiento de esta serie temporal.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="analisis-de-series.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["Weather-act2.pdf", "Weather-act2.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
